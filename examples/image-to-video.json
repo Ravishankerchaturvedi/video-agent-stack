@@ -1,0 +1,47 @@
+{
+  "name": "image-to-video",
+  "description": "Generate a still image, animate two shots, poll a job and stitch the takes.",
+  "steps": [
+    {
+      "id": "still",
+      "tool": "generate_image",
+      "args": {
+        "model": "image-model",
+        "prompt": "a slow push-in on a ceramic coffee cup on a wooden table"
+      }
+    },
+    {
+      "id": "shot-a",
+      "tool": "generate_video",
+      "args": {
+        "model": "video-model",
+        "prompt": "slow push-in on the cup, soft morning light",
+        "aspect_ratio": "9:16",
+        "duration": 5
+      }
+    },
+    {
+      "id": "poll-a",
+      "tool": "check_job",
+      "args": {"job_id": "job_demo_001"}
+    },
+    {
+      "id": "shot-b",
+      "tool": "generate_video",
+      "args": {
+        "model": "video-model",
+        "prompt": "steam rising from the cup, close detail",
+        "aspect_ratio": "9:16",
+        "duration": 5
+      }
+    },
+    {
+      "id": "join",
+      "tool": "stitch_videos",
+      "args": {
+        "asset_ids": ["asset_demo_004", "asset_demo_005"],
+        "fps": 30
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "vertical-clip",
+  "description": "Cut two short moments from a landscape asset and reframe them to 9:16.",
+  "steps": [
+    {
+      "id": "cut",
+      "tool": "smart_clip",
+      "args": {
+        "asset_id": "asset_demo_001",
+        "moments": [
+          {"start": 0, "end": 4, "label": "hook"},
+          {"start": 8, "end": 12, "label": "demo"}
+        ],
+        "aspect": "9:16"
+      }
+    }
+  ]
+}

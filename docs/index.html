@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>video-agent-stack — one MCP tool layer for local video generation and clipping</title>
+<style>
+  :root { color-scheme: light dark; --ink: #17202a; --muted: #5b6773; --line: #d9e0e6; --bg: #f7f9fb; --card: #ffffff; --accent: #0b6b5f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8eef3; --muted: #9aa8b4; --line: #2b3742; --bg: #10161c; --card: #161f27; --accent: #4fd1bd; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 32px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin: 20px 0; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+  pre { overflow-x: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-size: 0.9rem; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  a { color: var(--accent); }
+  .foot { color: var(--muted); font-size: 0.92rem; margin-top: 36px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>video-agent-stack</h1>
+  <p class="lede">One stdio MCP server over a media-gen HTTP backend and a smart-clipper HTTP backend, with a tool catalog and an offline workflow plan validator.</p>
+
+  <section>
+    <h2>Quickstart</h2>
+    <pre><code>pip install git+https://github.com/Ravishankerchaturvedi/video-agent-stack
+video-agent-stack plan examples/vertical-clip.json --json
+video-agent-stack mcp --check --json</code></pre>
+    <p>Real output of the plan check, run on 2026-12-27:</p>
+    <pre><code>{
+  "ok": true,
+  "name": "vertical-clip",
+  "step_count": 1,
+  "tools": ["smart_clip"],
+  "source": "examples/vertical-clip.json"
+}</code></pre>
+    <p>Real output of the MCP startup check, run on 2026-12-27:</p>
+    <pre><code>{
+  "ok": true,
+  "server": {"name": "video-agent-stack", "version": "0.1.0"},
+  "protocol_version": "2025-06-18",
+  "tool_count": 15,
+  "process_exit": 0
+}</code></pre>
+  </section>
+
+  <section>
+    <h2>Hermes Agent</h2>
+    <pre><code>hermes skills install https://raw.githubusercontent.com/Ravishankerchaturvedi/video-agent-stack/main/skills/video-agent-stack/SKILL.md</code></pre>
+    <p>Exit code <code>0</code> means the plan was valid or the MCP handshake completed; <code>2</code> means bad input, an unreadable plan or a failed self-check.</p>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <p>The server exposes 15 tools for image and video generation, job polling, video and audio upload, smart clipping and reframing, voiceover muxing, clip stitching, graph execution, asset and model listing, and backend health. Point <code>MEDIA_GEN_URL</code> and <code>SMART_CLIPPER_URL</code> at your running services; the package itself uses only the Python standard library and stores no credentials.</p>
+  </section>
+
+  <section>
+    <h2>What it will not do</h2>
+    <p>It does not generate media or run ffmpeg itself, does not authenticate or encrypt backend traffic, and does not execute plans during validation. All three bundled examples are synthetic plans with placeholder asset IDs and model names.</p>
+  </section>
+
+  <p class="foot">MIT licensed. Read the code, the tests and the limits in <a href="https://github.com/Ravishankerchaturvedi/video-agent-stack">the repository</a>.</p>
+</main>
+</body>
+</html>

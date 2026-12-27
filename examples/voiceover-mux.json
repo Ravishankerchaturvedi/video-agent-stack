@@ -1,0 +1,16 @@
+{
+  "name": "voiceover-mux",
+  "description": "Add a narration track over a clip while ducking the original sound.",
+  "steps": [
+    {
+      "id": "mux",
+      "tool": "mux_voiceover",
+      "args": {
+        "video_asset_id": "asset_demo_002",
+        "audio_asset_id": "asset_demo_003",
+        "mode": "duck",
+        "duck_volume": 0.25
+      }
+    }
+  ]
+}

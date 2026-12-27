@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-agent-stack"
+version = "0.1.0"
+description = "Put a local media generation and smart clipping stack behind one MCP stdio server, with a dependency-free tool catalog and offline workflow plan validator."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ravi Shanker Chaturvedi" }]
+keywords = [
+  "video-agent-stack",
+  "mcp",
+  "mcp-server",
+  "model-context-protocol",
+  "ai-agents",
+  "agent-tools",
+  "video-production",
+  "video-editing",
+  "media-generation",
+  "smart-clipper",
+  "agentic-workflows",
+  "hermes-skill",
+  "cli",
+  "python",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Ravishankerchaturvedi/video-agent-stack"
+Issues = "https://github.com/Ravishankerchaturvedi/video-agent-stack/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+video-agent-stack = "video_agent_stack.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["video_agent_stack*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
